@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import { scoreGame, frameState } from '../src/score.js';
+const t = (rolls, want) => assert.equal(scoreGame(rolls).total, want, JSON.stringify(rolls));
+t(Array(12).fill(10), 300);
+t(Array(21).fill(5), 150);
+t(Array(20).fill(0), 0);
+t(Array(20).fill(4), 80);
+t([10, 7, 3, 9, 0, 10, 0, 8, 8, 2, 0, 6, 10, 10, 10, 8, 1], 167);
+t([9, 1, 9, 1, 9, 1, 9, 1, 9, 1, 9, 1, 9, 1, 9, 1, 9, 1, 9, 1, 10], 191);
+assert.equal(scoreGame([10, 3]).frames[0].total, null);
+assert.equal(scoreGame([7, 2]).frames[0].total, 9);
+assert.deepEqual(scoreGame([...Array(18).fill(0), 10, 10, 10]).frames[9].marks, ['X', 'X', 'X']);
+assert.deepEqual(scoreGame([...Array(18).fill(0), 10, 3, 7]).frames[9].marks, ['X', '3', '/']);
+assert.equal(frameState(Array(12).fill(10)).done, true);
+assert.equal(frameState([...Array(18).fill(0), 3, 6]).done, true);
+assert.equal(frameState([...Array(18).fill(0), 3, 7]).freshRack, true);
+assert.equal(frameState([3]).standing, 7);
+console.log('placar ok');
